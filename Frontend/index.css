@@ -1,0 +1,206 @@
+/* KrishiAI Theme System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', 'sans-serif';
+
+  /* Professional Agri Theme (Sharp & Clean) */
+  --color-primary: #2E7D32;
+  /* Medium Green */
+  --color-primary-dark: #1B5E20;
+  /* Deep Green */
+  --color-primary-light: #E8F5E9;
+  /* Light Green Tint */
+
+  --color-secondary: #0D47A1;
+  /* Deep Blue */
+  --color-accent: #1565C0;
+  /* Muted Blue */
+
+  /* Backgrounds */
+  --bg-primary: #F1F8E9;
+  /* Very faint green/white */
+  --bg-secondary: #FFFFFF;
+  /* Pure White */
+  --bg-panel: #E8F5E9;
+  /* Panel Background */
+
+  --border-color: #1B5E20;
+  /* Strong Borders */
+
+  /* Text Colors */
+  --text-primary: #002105;
+  --text-secondary: #1B5E20;
+  --text-light: #FFFFFF;
+}
+
+:root {
+  /* Shadows - Minimal/None for sharp look */
+  --shadow-sm: none;
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 250ms ease-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  /* No background image, solid professional color */
+}
+
+/* Remove old overlay */
+body::before {
+  display: none;
+}
+
+/* Devanagari Font Support */
+.devanagari,
+[lang="hi"],
+[lang="mr"] {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+}
+
+/* Smooth Transitions for Theme Changes - only for non-interactive elements */
+:not(input):not(textarea):not(select):not(button) {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: var(--transition-normal);
+  transition-timing-function: ease-in-out;
+}
+
+/* Inputs and buttons respond instantly - no transition delay */
+input,
+textarea,
+select,
+button {
+  transition: none;
+}
+
+/* Disable transitions on page load */
+.preload * {
+  transition: none !important;
+}
+
+/* Scrollbar Styling - Hidden globally but functional */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+}
+
+/* Animation Utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fadeIn var(--transition-normal) ease-in-out;
+}
+
+.fade-in {
+  animation: fadeIn var(--transition-normal) ease-in-out;
+}
+
+.slide-in-from-bottom-8 {
+  animation: slideInFromBottom var(--transition-slow) ease-out;
+}
+
+.slide-in-from-right-4 {
+  animation: slideInFromRight var(--transition-normal) ease-out;
+}
+
+/* Focus Styles */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Selection Styles */
+::selection {
+  background-color: var(--color-accent-light);
+  color: var(--text-primary);
+}
+
+/* Loading Dots Animation */
+@keyframes loadingDots {
+  0% {
+    content: '';
+  }
+
+  33% {
+    content: '.';
+  }
+
+  66% {
+    content: '..';
+  }
+
+  100% {
+    content: '...';
+  }
+}
+
+.thinking-dots::after {
+  content: '';
+  animation: loadingDots 1.5s infinite steps(4);
+}
