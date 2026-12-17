@@ -453,4 +453,4 @@ Contributions are welcome. Please open an issue to discuss proposed changes befo
 
 ## License
 
-KrishiSahAI Advisory is released under the MIT License.
+KrishiSahAI Advisory is released under the [MIT License](./LICENSE).
